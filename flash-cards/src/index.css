@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #11131a;
+  color: #f7f7fa;
+}
+
+.flashcards-app {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.flashcards-header {
+  text-align: center;
+  max-width: 720px;
+}
+
+.flashcards-header h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+}
+
+.flashcards-header p {
+  margin: 0 auto;
+  max-width: 640px;
+  line-height: 1.6;
+  color: #d0d3df;
+}
+
+.flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1080px;
+}
+
+.flashcard {
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  padding: 1.6rem;
+  border-radius: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  backface-visibility: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, #2d383f 0%, #202935 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.flashcard-back {
+  background: linear-gradient(135deg, #354a6d 0%, #273759 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: rotateY(180deg);
+}
+
+.flashcard-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d0d3df;
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+}
+
+.flashcard p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 520px) {
+  .flashcards-app {
+    padding: 2rem 1rem;
+  }
+
+  .flashcard-inner {
+    min-height: 200px;
+  }
+}
